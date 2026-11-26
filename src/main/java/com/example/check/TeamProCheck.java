@@ -61,7 +61,7 @@ public class TeamProCheck extends JavaPlugin implements Listener {
     }
 
     @Override
-    public boolean onCommand(CommandSender sender, Command command, String label, String args) {
+    public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (!(sender instanceof Player)) {
             sender.sendMessage("Эту команду можно использовать только в игре.");
             return true;
@@ -78,9 +78,9 @@ public class TeamProCheck extends JavaPlugin implements Listener {
                 p.sendMessage("§cИспользование: /freze <ник>");
                 return true;
             }
-            Player target = Bukkit.getPlayerExact(args);
+            Player target = Bukkit.getPlayerExact(args[0]);
             if (target == null) {
-                p.sendMessage("§cИгрок " + args + " не найден или не в сети.");
+                p.sendMessage("§cИгрок " + args[0] + " не найден или не в сети.");
                 return true;
             }
             if (target == p) {
@@ -100,9 +100,9 @@ public class TeamProCheck extends JavaPlugin implements Listener {
                 p.sendMessage("§cИспользование: /unfreze <ник>");
                 return true;
             }
-            Player target = Bukkit.getPlayerExact(args);
+            Player target = Bukkit.getPlayerExact(args[0]);
             if (target == null) {
-                p.sendMessage("§cИгрок " + args + " не найден или не в сети.");
+                p.sendMessage("§cИгрок " + args[0] + " не найден или не в сети.");
                 return true;
             }
             if (!frozen.containsKey(target.getUniqueId())) {
@@ -149,7 +149,7 @@ public class TeamProCheck extends JavaPlugin implements Listener {
         Player p = e.getPlayer();
         if (!frozen.containsKey(p.getUniqueId())) return;
 
-        String cmd = e.getMessage().toLowerCase().split(" ");
+        String cmd = e.getMessage().toLowerCase().split(" ")[0];
         boolean allowed = cmd.equals("/msg") || cmd.equals("/tell")
                 || cmd.equals("/r") || cmd.equals("/m") || cmd.equals("/w");
         if (!allowed) {
