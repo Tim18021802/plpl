@@ -1,1 +1,14 @@
-
+name: TeamProCheck
+version: 1.0.0
+main: com.example.check.TeamProCheck
+api-version: 1.13
+description: Проверка игроков на читы
+commands:
+  freze:
+    description: Вызвать игрока на проверку
+    usage: /freze <ник>
+    aliases: [c]
+  unfreze:
+    description: Снять игрока с проверки
+    usage: /unfreze <ник>
+    aliases: [unc]
